@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../config/db');
 const SHA1 = require('sha1');
+const passwordRegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 const { generateToken, tokenCheck, adminCheck } = require('../utils/jwt.js');
 
 const publicUserFields = 'ID, name, email, role, created_at, updated_at';
@@ -47,6 +48,9 @@ router.post('/register', (req, res) => {
     }
     if (password !== confirm) {
         return res.status(400).json({ error: '[REGISTERPasswordMismatchError] Passwords do not match' });
+    }
+    if(!password.match(passwordRegExp)){
+        return res.status(400).json({ error: '[REGISTERWeakPassword] Yours password is too weak'})
     }
 
     db.query('SELECT ID FROM users WHERE email = ?', [email], (err, results) => {
