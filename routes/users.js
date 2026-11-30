@@ -44,7 +44,7 @@ router.post('/register', (req, res) => {
     const { name, email, password, confirm } = req.body;
 
     if (!name || !email || !password || !confirm) {
-        return res.status(400).json({ error: '[REGISTERMissingReqFields] Missing required fields' });
+        return res.status(400).json({ error: '[REGISTERMissingReqFields] Missing required fields '+name+ email+ password+ confirm });
     }
     if (password !== confirm) {
         return res.status(400).json({ error: '[REGISTERPasswordMismatchError] Passwords do not match' });
