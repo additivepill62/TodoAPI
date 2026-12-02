@@ -14,7 +14,7 @@ const editableTaskFields = new Set(['title', 'description', 'deadline', 'complet
 
 
 // GET all tasks
-router.get('/', adminCheck, (req, res) => {
+router.get('/', tokenCheck, (req, res) => {
   db.query('SELECT * FROM tasks', (err, results) => {
     if (err) {
       return res.status(500).json({ error: '[GETAllRecordsError] Failed to fetch tasks', err });
